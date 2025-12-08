@@ -1,0 +1,276 @@
+/*基础设置*/
+body{
+    background-color: rgb(245, 202, 68);
+}
+.ao{
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 20px;
+    color: rgb(0,231,255);
+}
+.ao:link, .ao:visited{
+    color: rgb(0,231,255);
+    text-decoration: none;
+}
+
+.ao:hover, .ao:active {
+    text-decoration: underline;
+}
+
+.links{
+    font-family: "Comic Sans MS", monospace, sans-serif;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    color:rgb(202,131,0);
+}
+
+.links:link, .links:visited{
+    color:rgb(202,131,0);
+    text-decoration: none;
+}
+.links:hover, .links:active {
+    text-decoration: underline;
+}
+
+p{
+    font-family: "Comic Sans MS", monospace, sans-serif;
+    color: rgb(59, 53, 80);
+    margin-left:20px;
+}
+
+table{
+    text-align: center;
+    margin-top:20px; 
+    margin-left:auto; 
+    margin-right:auto; 
+    padding:20px;
+    border-collapse: collapse;
+    
+    
+    
+    
+}
+
+td, th {
+    border: 3px solid rgb(202,131,0);
+    padding:10px;
+    /*border-top: 3px solid rgb(59, 53, 80);
+    border-left: 3px solid rgb(59, 53, 80);*/
+   
+}
+
+/*以下仅限导航栏*/
+
+
+.navigation {
+    width: 100%;
+    text-align: center;
+}
+.bar{
+    list-style-type: none;
+    border-radius: 10px 10px 25px 25px;
+    margin: 0;
+    padding-right: 10px;
+    padding-left: 10px; 
+    background-color: white;
+    
+    display: inline-block;
+
+}
+.bar li {
+    display: inline;
+}
+.bar li a{
+    display: inline-block;
+    padding: 15px 20px;
+}
+
+
+/*页面定制*/
+.special{
+    text-align: center;
+    color: rgb(202,131,0);
+    margin:30px;
+    font-family: monospace;
+}
+.normal{
+    font-family: "Comic Sans MS", monospace, sans-serif;
+    color: rgb(59, 53, 80);
+    margin-left:20px;
+    margin-right:20px;
+    /*margin-left:20px;
+    margin-right:20px;*/
+}
+.little{
+    font-size:10px;
+    margin:0px;
+    padding:0px;
+}
+.poem{
+    font-family:'Courier New', Courier, monospace; 
+    padding:0px; 
+    margin:0px;
+
+}
+.lost{
+    float:left;
+    margin-top:85px;
+
+}
+
+.add{
+    margin-left:200px;
+    margin-right:200px;
+    text-align: center;
+}
+.well{
+    display: grid; 
+    place-items: center;
+    height: 100vh;
+    
+    }
+#HomePage{
+    background-color: white;
+    background-image:url("image/cat.png"), url("image/pillow.png"), url("image/bed.png"), url("image/back.png");
+	background-repeat:no-repeat,no-repeat,repeat-x,repeat-x;
+    background-size: 300px,300px,auto,auto;
+	background-position:right top,left top,center top,center top;
+	
+}
+.HomePageText{
+    margin-top:80px;
+    font-family:'Courier New', Courier, monospace;text-align: center;
+    font-weight: bold;
+    font-size: 50px;
+    text-align:center;
+    
+}
+
+#MyPast{
+    background-color: white;
+    background-image:url("image/waiting.png")/*Xixin Xixin. (1/4/2024). [Painting about the behaviour of the protagonist in the game "Paradise Lost".][clip art]. https://mall.bilibili.com/neul-next/index.html?page=mall-up_itemDetail&noTitleBar=1&itemsId=1101226048&from=items_share&msource=items_share*/, url("image/bed.png"), url("image/back.png");
+	background-repeat:no-repeat,repeat-x,repeat-x;
+    background-size:225px,auto,auto;
+	background-position:left top,center top,center top;
+    /*margin-right:230px;*/
+    /*margin-left:230px;*/
+}
+.MyPatsText{
+    font-family:'Courier New', Courier, monospace;text-align: center;
+    text-align:left;
+    margin:70px 0px 20px 0px ;
+    margin-left:240px;
+    margin-right:20px;
+}
+#MyFuture{
+    background-color: white;
+    background-image:url("image/chess.png")/*Xixin Xixin. (1/4/2024). [Painting about the behaviour of the protagonist in the game "Paradise Lost".][clip art]. https://mall.bilibili.com/neul-next/index.html?page=mall-up_itemDetail&noTitleBar=1&itemsId=1101226048&from=items_share&msource=items_share*/, url("image/bed.png"), url("image/back.png");
+	background-repeat:no-repeat,repeat-x,repeat-x;
+    background-size:380px,auto,auto;
+	background-position:right top,center top,center top;
+   /* margin-right:230px;*/
+    /*margin-left:230px;*/
+}
+.MyFutureText{
+    font-family:"Courier New", Courier, monospace;text-align: center;
+    text-align:left;
+    margin:70px 0px 40px 0px ;
+    margin-left:80px;
+    margin-right:330px;
+
+}
+
+#Comments{
+    background-color: white;
+    background-image:url("image/bed.png"), url("image/back.png");
+	background-repeat:repeat-x,repeat-x;
+    background-size:auto,auto;
+	background-position:center top,center top;
+}
+
+/*箱子设置*/
+
+.boximage{
+    width:450px; 
+}
+.boxtext{
+    overflow: hidden;
+}
+
+/*变化设置*/
+@media only screen and (max-width: 1000px) {
+    .normal{
+        font-family: "Comic Sans MS", monospace, sans-serif;
+        color: rgb(59, 53, 80);
+        
+        /*margin-left:20px;
+        margin-right:20px;*/
+}
+    .boximage {
+        width: 100%;
+        float: none;
+        margin-bottom: 10px;
+        /*margin-right: anto;
+        margin-left: anto;*/
+    }
+
+    .boxtext {
+        float: none;
+        overflow: auto;
+        width: 95%; 
+        text-align: left;
+        /*margin-right: 5px;
+        margin-left: 5px;*/
+        /*margin-right: anto;
+        margin-left: anto;*/
+        
+    }
+    .lost{
+        float:left;
+        margin-top:0px;
+    }
+    .HomePageText{
+        margin-top:150px;
+        font-family:'Courier New', Courier, monospace;text-align: center;
+        font-weight: bold;
+        font-size: 50px;
+        text-align:center;
+    }
+    .add{
+        margin-left:80px;
+        margin-right:80px;
+        text-align: center;
+    }
+    .well{
+        margin-top:150px;
+        display: block;
+        height: auto
+    }
+}
+@media only screen and (max-width: 705px) {
+    .bye{
+        display: none; /* 当屏幕宽度小于等于600px时隐藏侧边栏 */
+    }
+    
+    
+    .MyPatsText{
+    font-family:'Courier New', Courier, monospace;text-align: center;
+    text-align:left;
+    margin:70px 0px 20px 0px ;
+    margin-top:150px;
+    margin-left:20px;
+    margin-right:20px;
+    }
+    .MyFutureText{
+    font-family:"Courier New", Courier, monospace;text-align: center;
+    text-align:left;
+    margin:70px 0px 40px 0px ;
+    margin-top:150px;
+    margin-left:80px;
+    margin-right:20px;
+    }
+    
+}
+
+
