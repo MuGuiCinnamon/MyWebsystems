@@ -15,7 +15,7 @@
             width: 100%;
             margin: 1rem auto 1.8rem auto;
             background: rgba(255, 250, 240, 0);
-            backdrop-filter: blur(3px);
+            
             border-radius: 64px 40px 72px 40px;
             padding: 1.6rem 1.8rem 2rem 1.8rem;
 
@@ -250,7 +250,7 @@
             color: rgb(202,131,0);
             text-align: center;
             margin-top: 20px;
-            margin-bottom: 5px;
+            margin-bottom: 100px;
         }
         
         /* 修复原有 .well 可能从外部css继承 grid 的问题，强制 flex */
@@ -265,6 +265,125 @@
         .social-card {
             margin-top: 0.5rem;
         }
+        /* ========== 新增：Steam游戏宣传卡片样式 ========== */
+        .steam-promo-card {
+            max-width: 860px;
+            width: 100%;
+            margin: 1rem auto 2rem auto;
+            background: rgb(17, 8, 86);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 140, 0.5);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        .steam-promo-card:hover {
+
+            border-color: #ffaa33;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.4);
+            background: rgb(2, 6, 35);
+        }
+
+        .game-image-link {
+            display: block;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .game-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .game-image-link:hover .game-image {
+            transform: scale(1.02);
+        }
+
+        .game-info {
+            padding: 1.2rem 1.8rem 1.8rem 1.8rem;
+            text-align: center;
+        }
+
+        .game-title {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd966;
+            margin: 0 0 0.5rem 0;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .game-tagline {
+            font-family: 'Comic Sans MS', monospace;
+            font-size: 0.9rem;
+            color: #e6d5b8;
+            margin: 0 0 1rem 0;
+            opacity: 0.9;
+        }
+
+        .game-description {
+            font-family: 'Comic Sans MS', monospace, sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #f0e6d2;
+            margin: 0.8rem 0 1.2rem 0;
+        }
+
+        .steam-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #1b2838;
+            color: white;
+            text-decoration: none;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 10px 24px;
+            border-radius: 40px;
+            transition: all 0.2s;
+            border: 1px solid #66c0f4;
+            margin-top: 6px;
+        }
+
+        .steam-button:hover {
+            background: #2c475c;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .steam-icon {
+            width: 22px;
+            height: 22px;
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 680px) {
+            .steam-promo-card {
+                margin: 0.8rem;
+                width: calc(100% - 1.6rem);
+                border-radius: 32px;
+            }
+            .game-title {
+                font-size: 1.4rem;
+            }
+            .game-info {
+                padding: 1rem;
+            }
+            .game-description {
+                font-size: 0.8rem;
+            }
+            .steam-button {
+                padding: 7px 18px;
+                font-size: 0.85rem;
+            }
+        }
 
         
     </style>
@@ -274,7 +393,17 @@
     
     <div class="well">
         <!-- 原有 Welcome!!! 标题 -->
-        
+        <p class="special bye">
+            · It's that afternoon I love ·
+
+
+
+
+
+
+
+            
+        </p>
         
         <!-- 社交按钮卡片：严格实现 Ins 居中，X 和 Pixiv 左右对称布局 -->
         <div class="social-card fade-in">
@@ -331,6 +460,39 @@
             </div>
             
 
+        </div>
+
+                <!-- 新增：Steam游戏宣传卡片（大图 + 宣传语） -->
+        <div class="steam-promo-card fade-in">
+            <!-- 游戏大图片区域：请将 src="你的图片链接.jpg" 替换为您自己上传的图片地址 -->
+            <a href="https://store.steampowered.com/app/4033130/Nobody_Hears/" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="game-image-link">
+                <img class="game-image" 
+                     src="image/920x430 EN.png" 
+                     alt="Nobody Hears 游戏宣传图"
+                     onerror="this.src='https://placehold.co/860x400/2a1e2f/ffcc77?text=Nobody+Hears+Game+Art'">
+            </a>
+            
+            <div class="game-info">
+                <h3 class="game-title">Nobody Hears</h3>
+                <p class="game-tagline">Short-form multi-loop narrative game · Uncover the secrets beneath everyday life</p>
+                <p class="game-description">
+                    Your daily life with your younger sister seems unremarkable at first — going to school together, chatting, living together. But amidst the recurring calm, could those seemingly insignificant actions be quietly changing your fate?<br>
+                    Through brief, tightly-paced narrative loops, gradually unveil the mysteries hidden beneath the ordinary.
+                </p>
+                <a href="https://store.steampowered.com/app/4033130/Nobody_Hears/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="steam-button">
+                    <svg class="steam-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12c0 4.09 2.47 7.56 6 9.07V16h-2v-4h2v-2c0-2.21 1.79-4 4-4h2v4h-2v2h4v4h-2v5.07c3.53-1.51 6-4.98 6-9.07 0-5.52-4.48-10-10-10z" fill="currentColor"/>
+                    </svg>
+                    <span>View on Steam · Add to Wishlist</span>
+                </a>
+                </a>
+            </div>
         </div>
     </div>
     
