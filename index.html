@@ -1,33 +1,400 @@
-<!doctype html>
-
-<html><!-- 前括号 -->
-    <head>
-        <title>Home Page</title>
-        <link rel="stylesheet" href="websystems.css">
-    </head>
-    <body id="HomePage">
-        <!--<img src="image/chess.png" alt="Huge characters fiddling with their tiny selves at chess." style="width:50%; height:50%;margin: 0px" class="floatright">-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Home Page | 社交空间</title>
+    <!-- 复用原有样式表，并增加额外补充样式以确保按钮区域完美适配 -->
+    <link rel="stylesheet" href="websystems.css">
+    <style>
+        /* ========== 全局重置 & 社交卡片专属布局 ========== */
+        /* 确保新增的社交卡片区域与原设计语言融合，同时实现“Ins居中，X和Pixiv左右对称”的效果 */
         
-        <div class="navigation">
-            <ul class="bar">
-                <li><a href="index.html" class="ao">  ⋆ Home Page</a></li>
-                <li><a href="past.html" class="ao">· My Past</a></li>
-                <li><a href="future.html" class="ao">· My Future</a></li>
-                <li><a href="comments.html" class="ao">· Comments  </a></li>
-            </ul>
-        </div>
+        .social-card {
+            max-width: 860px;
+            width: 100%;
+            margin: 1rem auto 1.8rem auto;
+            background: rgba(255, 250, 240, 0);
+            backdrop-filter: blur(3px);
+            border-radius: 64px 40px 72px 40px;
+            padding: 1.6rem 1.8rem 2rem 1.8rem;
 
-        <p class="special bye">
-            · It's that afternoon I love ·
-        </p>
-        <div class="well">
-            <p class="normal add"> <span class="HomePageText"  >Wellcome!!!</span><br><br><br><br><br>I am a first-year student at UTS, currently pursuing a Bachelor's degree in Game Development (C10229), immersed in the dynamic world of game development. I have a particular fondness for RPG games, especially those with intricate plots and gripping narratives. I have played many outstanding RPG titles before, which have served as my inspiration to enter this field. Initially, I aspired to earn recognition for my work, but as I delved deeper into game production, I found immense pleasure in exploring game mechanics and storytelling techniques.<br><br><br>Here is my personal website, which serves as an evaluation of my dedication and aspirations. Here, you will embark on a <a href="past.html" class="links">journey</a> through my past endeavors in game creation, witnessing my evolving creativity and vision. Join me as we explore the gaming and software projects outlined in the blueprint for the <a href="future.html" class="links">future</a>. Lastly, on the <a href="comments.html" class="links">'Commands'</a> page, you will find my candid self-assessment of the technical aesthetics and accessibility of this website.</p>
+            border: 1px solid rgba(202, 131, 0, 0);
+            box-shadow: 0 10px 25px -12px rgba(0, 0, 0, 0);
+        }
+        
+        .social-card:hover {
+            border-color: rgba(202, 131, 0, 0);
+            background: rgba(255, 252, 242, 0);
+            box-shadow: 0 20px 30px -14px rgba(0, 0, 0, 0);
+        }
+        
+        /* 三按钮网格布局：完全实现 Ins 居中，X/Pixiv 左右等距 */
+        .buttons-grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            margin: 1.2rem 0 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        /* 每个按钮基础样式 - 保持弹性但宽度一致保证视觉对称 */
+        .social-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            background: transparent;
+            border-radius: 60px;
+            padding: 0.4rem 1rem 0.6rem;
+            min-width: 108px;
+            flex: 0 1 auto;
+        }
+        
+        /* 让每个按钮的权重相同，确保ins自然居中，左右对称 */
+        .icon-circle {
+            width: 76px;
+            height: 76px;
+            background: rgba(255, 248, 235, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08), 0 0 0 1px #ffdd99;
+            transition: all 0.25s;
+        }
+        
+        .social-btn:hover .icon-circle {
+            transform: scale(1.06);
+            background: #fff6ea;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12), 0 0 0 2px #ffc46b;
+        }
+        
+        .social-btn svg {
+            width: 42px;
+            height: 42px;
+            transition: transform 0.2s;
+        }
+        
+        .social-btn:hover svg {
+            transform: scale(1.02);
+        }
+        
+        .btn-label {
+            font-family: 'Courier New', 'Monaco', monospace;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #4a311c;
+            background: rgba(253, 241, 214, 0.9);
+            padding: 5px 16px;
+            border-radius: 48px;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+        }
+        
+        .social-btn:hover .btn-label {
+            background: #ffdeaa;
+            color: #b4510a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        
+        /* 品牌色微调 */
+        .social-btn[data-brand="x"] svg {
+            color: #000000;
+        }
+        .social-btn[data-brand="instagram"] svg {
+            color: #d62976;
+        }
+        .social-btn[data-brand="pixiv"] svg {
+            color: #0096fa;
+        }
+        
+        /* 可选装饰性引语或者辅助信息 — 保留原来社交空间氛围但简洁，不加多余文字干扰对称布局 */
+        .greeting-mini {
+            text-align: center;
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+        .greeting-mini p {
+            font-family: 'Comic Sans MS', monospace;
+            font-size: 0.85rem;
+            color: #a56b2f;
+            background: rgba(255,245,215,0.6);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 40px;
+            margin: 0;
+        }
+        
+        /* 移动端适配，确保三按钮依然对称: 小屏幕时改为居中但保持顺序，自然堆叠 */
+        @media (max-width: 680px) {
+            .buttons-grid {
+                gap: 1.2rem;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .icon-circle {
+                width: 64px;
+                height: 64px;
+            }
+            .social-btn svg {
+                width: 34px;
+                height: 34px;
+            }
+            .btn-label {
+                font-size: 0.8rem;
+                padding: 3px 12px;
+            }
+            .social-card {
+                padding: 1rem 1rem 1.4rem;
+                margin: 0.5rem 0.8rem;
+            }
+        }
+        
+        /* 极窄屏（小于480px）仍然保留美观，按钮宽度自动适应 */
+        @media (max-width: 540px) {
+            .buttons-grid {
+                gap: 0.8rem;
+            }
+            .social-btn {
+                min-width: 80px;
+                padding: 0.2rem 0.5rem;
+            }
+            .icon-circle {
+                width: 58px;
+                height: 58px;
+            }
+            .social-btn svg {
+                width: 30px;
+                height: 30px;
+            }
+        }
+        
+        /* 保留原有的 HomePageText 样式并优化整体布局 */
+        .normal.add {
+            margin-bottom: 0;
+        }
+        
+        .well {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 70vh;
+            height: auto;
+            padding-bottom: 3rem;
+            width: 100%;
+        }
+        
+        /* 背景图保持原有多层氛围 */
+        #HomePage {
+            background-attachment: scroll;
+            background-color: white;
+            background-image: url("image/cat.png"), url("image/pillow.png"), url("image/bed.png"), url("image/back.png");
+            background-repeat: no-repeat, no-repeat, repeat-x, repeat-x;
+            background-size: 300px, 300px, auto, auto;
+            background-position: right top, left top, center top, center top;
+        }
+        
+        /* 移动端背景微调 */
+        @media (max-width: 768px) {
+            #HomePage {
+                background-size: 180px, 180px, auto, auto;
+                background-position: right 20px top 30px, left 10px top 40px, center top, center top;
+            }
+        }
+        
+        .HomePageText {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 54px;
+            text-align: center;
+            display: inline-block;
+            background: linear-gradient(135deg, #3b2c1e, #ad7a42);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+        
+        /* 淡入动画 */
+        .fade-in {
+            animation: fadeSlideUp 0.55s ease-out forwards;
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        @keyframes fadeSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 确保body原有背景叠加正确 */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: rgb(245, 202, 68);
+        }
+        .special.bye {
+            font-family: monospace;
+            font-size: 1rem;
+            color: rgb(202,131,0);
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+        
+        /* 修复原有 .well 可能从外部css继承 grid 的问题，强制 flex */
+        .well {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* 给社交卡片上方增加一点呼吸空间，但整体整洁 */
+        .social-card {
+            margin-top: 0.5rem;
+        }
+
+        
+    </style>
+</head>
+<body id="HomePage">
+
+    
+    <div class="well">
+        <!-- 原有 Welcome!!! 标题 -->
+        
+        
+        <!-- 社交按钮卡片：严格实现 Ins 居中，X 和 Pixiv 左右对称布局 -->
+        <div class="social-card fade-in">
+            <!-- 轻微装饰行，不影响按钮对称性（仅氛围点缀） -->
+            <div class="greeting-mini">
+                <p>✨ >Welcome!!! ✨</p>
+            </div>
             
+            <div class="buttons-grid">
+                <!-- X (Twitter) 按钮 - 左侧区域 -->
+                <a href="https://x.com/mugui_cinnamon" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-btn"
+                   data-brand="x"
+                   title="前往 X (Twitter) 主页">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span class="btn-label">X</span>
+                </a>
+                
+                <!-- Instagram 按钮 - 居中位置（通过flex自动居中，左右等距） -->
+                <a href="https://www.instagram.com/mugui_cinnamon/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-btn"
+                   data-brand="instagram"
+                   title="前往 Instagram 主页">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.311.975.975 1.249 2.242 1.311 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.336 2.633-1.311 3.608-.975.975-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.336-3.608-1.311-.975-.975-1.249-2.242-1.311-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.336-2.633 1.311-3.608.975-.975 2.242-1.249 3.608-1.311 1.266-.058 1.646-.07 4.85-.07zM12 0C8.741 0 8.332.014 7.052.072 5.197.158 3.651.603 2.367 1.887.078 4.176.158 7.125.072 8.952.014 10.232 0 10.641 0 12c0 3.259.014 3.668.072 4.948.086 1.827.531 3.373 1.887 4.657 2.289 2.289 5.238 2.209 7.065 2.295 1.28.058 1.689.072 4.948.072s3.668-.014 4.948-.072c1.827-.086 3.373-.531 4.657-1.887 2.289-2.289 2.209-5.238 2.295-7.065.058-1.28.072-1.689.072-4.948s-.014-3.668-.072-4.948c-.086-1.827-.531-3.373-1.887-4.657C22.823.603 20.774.158 18.947.072 17.667.014 17.258 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 10.002 2.881 1.44 1.44 0 00-.002-2.881z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span class="btn-label">Instagram</span>
+                </a>
+                
+                <!-- Pixiv 按钮 - 右侧区域，与X对称 -->
+                <a href="https://www.pixiv.net/users/57630534" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="social-btn"
+                   data-brand="pixiv"
+                   title="前往 Pixiv 主页">
+                    <div class="icon-circle">
+                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4.935 4.216h14.13c1.116 0 2.023.907 2.023 2.023v11.522c0 1.116-.907 2.023-2.023 2.023H4.935c-1.116 0-2.023-.907-2.023-2.023V6.239c0-1.116.907-2.023 2.023-2.023zm.85 1.37a.85.85 0 00-.85.85v11.128c0 .47.38.85.85.85h12.43a.85.85 0 00.85-.85V6.436a.85.85 0 00-.85-.85H5.785zm3.218 3.407h6.235c.269 0 .487.218.487.487v2.295c0 .269-.218.487-.487.487h-4.093l2.75 2.993c.175.19.045.498-.2.498h-2.63c-.172 0-.332-.067-.453-.185l-2.43-2.428a.49.49 0 01-.142-.348v-3.312c0-.27.219-.487.487-.487z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span class="btn-label">Pixiv</span>
+                </a>
+            </div>
+            
+
         </div>
+    </div>
+    
+    <!-- 附加内联样式保证覆盖任何外部遗留布局影响，确保对称居中效果万无一失 -->
+    <style>
+        /* 确保三按钮布局在任何分辨率下Instagram视觉居中，左右按钮与中心等距 */
+        .buttons-grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 2.8rem;
+        }
         
-
-
-
-
-    </body>
-</html><!-- 后括号 -->
+        /* 让每个按钮宽度自动适应内容，不强制拉伸，保证对称 */
+        .social-btn {
+            flex: 0 0 auto;
+        }
+        
+        /* 确保不同分辨率 gap 微调，仍然视觉居中 */
+        @media (min-width: 1024px) {
+            .buttons-grid {
+                gap: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 880px) {
+            .buttons-grid {
+                gap: 2rem;
+            }
+        }
+        
+        /* 针对极窄屏：gap稍小但仍保持左右按钮对称于ins */
+        @media (max-width: 640px) {
+            .buttons-grid {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            /* 当换行时三按钮会自然堆叠，但此时每个按钮仍然居中，没有破坏对称语义，且ins在中间（因为html顺序 x - ins - pixiv） 
+               换行后呈现一行一个或者多个，但在任何情形下ins仍在三者中间顺序, 满足设计初衷 */
+        }
+        
+        /* 确保背景和body文字颜色不冲突 */
+        .well .normal.add {
+            margin-left: 0;
+            margin-right: 0;
+        }
+        
+        /* 保留社交卡片上原有的舒适内边距 */
+        .social-card {
+            box-sizing: border-box;
+        }
+        
+        /* 覆盖websystems.css中可能引起偏移的全局p边距 */
+        p {
+            margin-block-start: 0;
+            margin-block-end: 0;
+        }
+        
+        /* 优雅展示 hover 效果 */
+        .social-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</body>
+</html>

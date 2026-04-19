@@ -273,4 +273,225 @@ td, th {
     
 }
 
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f7f9fc 0%, #eef2f5 100%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        /* 主卡片容器 */
+        .social-card {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(0px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 8px 18px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem 2rem 3rem;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        /* 标题区域 */
+        .greeting {
+            margin-bottom: 2.2rem;
+        }
+
+        .greeting h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1e2b3c, #2c3e50);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .greeting p {
+            color: #4a627a;
+            margin-top: 0.6rem;
+            font-size: 1rem;
+            font-weight: 450;
+        }
+
+        /* 按钮网格 */
+        .buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2.8rem 0 1.5rem;
+        }
+
+        /* 每个社交按钮卡片样式 (大圆形区域) */
+        .social-btn {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            will-change: transform;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-8px);
+        }
+
+        /* 图标容器 (圆形背景) */
+        .icon-circle {
+            width: 110px;
+            height: 110px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* 不同品牌悬停时圆圈的微光效果 */
+        .social-btn[data-brand="x"]:hover .icon-circle {
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.3), 0 0 0 4px rgba(0, 0, 0, 0.08);
+            background: #fafcff;
+        }
+        .social-btn[data-brand="instagram"]:hover .icon-circle {
+            box-shadow: 0 20px 30px -12px rgba(225, 48, 108, 0.3), 0 0 0 4px rgba(225, 48, 108, 0.15);
+        }
+        .social-btn[data-brand="pixiv"]:hover .icon-circle {
+            box-shadow: 0 20px 30px -12px rgba(0, 153, 204, 0.35), 0 0 0 4px rgba(0, 153, 204, 0.15);
+        }
+
+        /* SVG 图标尺寸 */
+        .icon-circle svg {
+            width: 56px;
+            height: 56px;
+            transition: transform 0.2s ease;
+        }
+        .social-btn:hover .icon-circle svg {
+            transform: scale(1.02);
+        }
+
+        /* 按钮文字标签 */
+        .btn-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            background: rgba(30, 43, 60, 0.08);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+            color: #2c3e50;
+        }
+        .social-btn:hover .btn-label {
+            background: rgba(0, 0, 0, 0.05);
+            color: #000;
+        }
+
+        /* 特别品牌色微调文字 */
+        .social-btn[data-brand="instagram"]:hover .btn-label {
+            background: linear-gradient(135deg, #feda77, #dd2a7b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-color: transparent;
+            font-weight: 700;
+        }
+        .social-btn[data-brand="pixiv"]:hover .btn-label {
+            color: #0099cc;
+            font-weight: 700;
+        }
+        .social-btn[data-brand="x"]:hover .btn-label {
+            color: #000000;
+            font-weight: 700;
+        }
+
+        /* 附注信息区域 */
+        .info-note {
+            margin-top: 2.2rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(0, 0, 0, 0.12);
+            font-size: 0.85rem;
+            color: #6c7f8f;
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .info-note span {
+            background: #eef2f7;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* 响应式 */
+        @media (max-width: 550px) {
+            .social-card {
+                padding: 1.8rem 1.2rem 2.2rem;
+            }
+            .icon-circle {
+                width: 85px;
+                height: 85px;
+            }
+            .icon-circle svg {
+                width: 44px;
+                height: 44px;
+            }
+            .btn-label {
+                font-size: 0.9rem;
+            }
+            .buttons-grid {
+                gap: 1.5rem;
+            }
+            .greeting h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .buttons-grid {
+                gap: 1.2rem;
+            }
+            .icon-circle {
+                width: 75px;
+                height: 75px;
+            }
+            .icon-circle svg {
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+        /* 辅助动画 */
+        .fade-in {
+            animation: fadeUp 0.5s ease-out forwards;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
 
